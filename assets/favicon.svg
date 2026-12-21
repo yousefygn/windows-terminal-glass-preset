@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Windows Terminal Glass">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6fe7ff"/>
+      <stop offset="1" stop-color="#8f7bff"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="15" fill="#0b1020"/>
+  <rect x="4.75" y="4.75" width="54.5" height="54.5" rx="14.25" fill="none" stroke="url(#g)" stroke-opacity=".55" stroke-width="1.5"/>
+  <rect x="12" y="14" width="40" height="36" rx="8" fill="url(#g)" opacity=".92"/>
+  <rect x="16" y="18" width="32" height="28" rx="5" fill="#0b1020" opacity=".5"/>
+  <path d="M22 26l8 5-8 5" fill="none" stroke="#eaf6ff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M34 37h9" fill="none" stroke="#eaf6ff" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

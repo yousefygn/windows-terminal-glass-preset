@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows Terminal Glass Preset — frosted-glass terminal in one script</title>
+  <meta name="description" content="A tiny PowerShell preset that gives Windows Terminal a frosted-glass acrylic look: 50% opacity, acrylic blur on the window and tab row, roomier padding. Merges only a few keys into your existing settings.json and keeps everything else intact.">
+  <meta name="theme-color" content="#060913">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Windows Terminal Glass Preset">
+  <meta property="og:description" content="Frosted-glass Windows Terminal in one script. Non-destructive, backed up, MIT licensed.">
+  <meta property="og:image" content="assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Windows Terminal Glass Preset">
+  <meta name="twitter:description" content="Frosted-glass Windows Terminal in one script. Non-destructive, backed up, MIT licensed.">
+  <meta name="twitter:image" content="assets/og.png">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Windows Terminal Glass Preset",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Windows 10, Windows 11",
+    "description": "One-script preset that gives Windows Terminal a frosted-glass acrylic look while keeping existing settings intact.",
+    "license": "https://opensource.org/licenses/MIT",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Windows Terminal Glass Preset">
+        <img src="assets/favicon.svg" width="28" height="28" alt="">
+        <span>Windows Terminal <strong class="grad">Glass</strong></span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#features" data-i18n="nav.features">What it changes</a>
+        <a href="#install" data-i18n="nav.install">Install</a>
+        <a href="#options" data-i18n="nav.options">Options</a>
+        <a href="#faq" data-i18n="nav.faq">Troubleshooting</a>
+        <a class="nav-gh" href="https://github.com/yousefygn/windows-terminal-glass-preset" rel="noopener">GitHub</a>
+      </nav>
+      <button class="lang-btn" id="langToggle" type="button" aria-label="تغییر به فارسی">فارسی</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="pill" data-i18n="hero.badge">MIT-licensed · No binaries · No telemetry</span>
+          <h1 data-i18n="hero.title">Windows Terminal,<br><span class="grad">with glass.</span></h1>
+          <p class="lead" data-i18n="hero.lead">A tiny PowerShell preset that gives Windows Terminal a frosted-glass look — 50% opacity, acrylic blur on the window and tab row, roomier padding. It merges only a few keys into your existing settings and keeps everything else untouched.</p>
+          <div class="hero-cta">
+            <a class="btn primary" href="#install" data-i18n="hero.cta1">Install in 10 seconds</a>
+            <a class="btn ghost" href="https://github.com/yousefygn/windows-terminal-glass-preset" rel="noopener" data-i18n="hero.cta2">View source</a>
+          </div>
+          <p class="cmd-label" data-i18n="hero.cmdLabel">Run it from PowerShell</p>
+          <div class="codebox">
+            <pre><code id="cmd-hero">git clone https://github.com/yousefygn/windows-terminal-glass-preset.git
+cd windows-terminal-glass-preset
+powershell -ExecutionPolicy Bypass -File .\install.ps1</code></pre>
+            <button class="copy-btn" type="button" data-copy="cmd-hero" aria-label="Copy command">Copy</button>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="glow glow-a"></div>
+          <div class="glow glow-b"></div>
+          <div class="glow glow-c"></div>
+          <div class="window">
+            <div class="window-tabs">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="tab active">Windows PowerShell</span>
+              <span class="tab">Command Prompt</span>
+              <span class="tab plus">+</span>
+            </div>
+            <div class="window-body">
+              <p><span class="prompt">PS C:\Users\you&gt;</span> .\install.ps1</p>
+              <p class="dim">Backup written: settings.json.glass-backup-20260101-120000.bak</p>
+              <p class="dim">Glass settings applied to: ...\LocalState\settings.json</p>
+              <p class="dim">Open a new Windows Terminal window to see the effect.</p>
+              <p><span class="prompt">PS C:\Users\you&gt;</span> <span class="caret"></span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="features.title">What it changes</h2>
+          <p class="lead" data-i18n="features.lead">Only a few appearance keys inside <code>profiles.defaults</code>. Profiles, color schemes, actions and keybindings stay exactly as they are.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="feat.th.key">Key</th>
+                <th data-i18n="feat.th.value">Value</th>
+                <th data-i18n="feat.th.notes">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>opacity</code></td>
+                <td><code>50</code></td>
+                <td data-i18n="feat.r1.note">Terminal background opacity (0–100)</td>
+              </tr>
+              <tr>
+                <td><code>useAcrylic</code></td>
+                <td><code>true</code></td>
+                <td data-i18n="feat.r2.note">Enables the acrylic blur behind the terminal</td>
+              </tr>
+              <tr>
+                <td><code>useAcrylicInTabRow</code></td>
+                <td><code>true</code></td>
+                <td data-i18n="feat.r3.note">Makes the tab row acrylic too</td>
+              </tr>
+              <tr>
+                <td><code>padding</code></td>
+                <td><code>"12, 10, 12, 10"</code></td>
+                <td data-i18n="feat.r4.note">Slightly roomier padding</td>
+              </tr>
+              <tr>
+                <td><code>font.face</code></td>
+                <td><code>Cascadia Mono</code></td>
+                <td data-i18n="feat.fontOnly">Only with <code>-WithFont</code></td>
+              </tr>
+              <tr>
+                <td><code>font.size</code></td>
+                <td><code>11</code></td>
+                <td data-i18n="feat.fontOnly">Only with <code>-WithFont</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section-head spaced">
+          <h2 data-i18n="safety.title">Safe by design</h2>
+          <p class="lead" data-i18n="safety.lead">The installer backs up your file first and only writes the preset keys.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <span class="card-icon">01</span>
+            <h3 data-i18n="safety.c1.t">Timestamped backup</h3>
+            <p data-i18n="safety.c1.d">Your current settings.json is copied to <code>settings.json.glass-backup-YYYYMMDD-HHMMSS.bak</code> before anything changes.</p>
+          </article>
+          <article class="card">
+            <span class="card-icon">02</span>
+            <h3 data-i18n="safety.c2.t">Merge, don't replace</h3>
+            <p data-i18n="safety.c2.d">Profiles, schemes, actions and keybindings are preserved. Only the preset keys are written.</p>
+          </article>
+          <article class="card">
+            <span class="card-icon">03</span>
+            <h3 data-i18n="safety.c3.t">No downloads, no registry</h3>
+            <p data-i18n="safety.c3.d">Pure PowerShell. It never touches the registry, system files, Explorer or the taskbar.</p>
+          </article>
+          <article class="card">
+            <span class="card-icon">04</span>
+            <h3 data-i18n="safety.c4.t">Parse-checked writes</h3>
+            <p data-i18n="safety.c4.d">If <code>settings.json</code> cannot be parsed, the script stops and changes nothing. The result is re-parsed after writing.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="install.title">Install</h2>
+          <p class="lead" data-i18n="install.lead">Three short steps, no extra software.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <div>
+              <h3 data-i18n="install.s1.t">Turn on Windows transparency</h3>
+              <p data-i18n="install.s1.d">Settings → Personalization → Colors → Transparency effects: On. Also turn off Battery Saver / Energy Saver, which disables acrylic.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div>
+              <h3 data-i18n="install.s2.t">Run the installer</h3>
+              <p data-i18n="install.s2.d">Or download the ZIP from GitHub, extract it and run <code>install.ps1</code>.</p>
+              <div class="codebox">
+                <pre><code id="cmd-install">git clone https://github.com/yousefygn/windows-terminal-glass-preset.git
+cd windows-terminal-glass-preset
+powershell -ExecutionPolicy Bypass -File .\install.ps1</code></pre>
+                <button class="copy-btn" type="button" data-copy="cmd-install" aria-label="Copy command">Copy</button>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <div>
+              <h3 data-i18n="install.s3.t">Reopen Terminal</h3>
+              <p data-i18n="install.s3.d">Open a new Windows Terminal window. To undo later, run <code>uninstall.ps1</code>; it restores the newest backup.</p>
+            </div>
+          </li>
+        </ol>
+
+        <ul class="chips" aria-label="Requirements">
+          <li data-i18n="install.req1">Windows 10 (1903+) or Windows 11</li>
+          <li data-i18n="install.req2">Windows Terminal (Store, Preview or unpackaged)</li>
+          <li data-i18n="install.req3">PowerShell 5.1 or 7+</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="options">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="options.title">Options</h2>
+          <p class="lead" data-i18n="options.lead">Fine-tune the installer with these switches.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="opt.th.option">Option</th>
+                <th data-i18n="opt.th.effect">Effect</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>-WithFont</code></td>
+                <td data-i18n="opt.r1.effect">Also set the font to Cascadia Mono 11</td>
+              </tr>
+              <tr>
+                <td><code>-Launch</code></td>
+                <td data-i18n="opt.r2.effect">Start Windows Terminal after applying</td>
+              </tr>
+              <tr>
+                <td><code>-NoBackup</code></td>
+                <td data-i18n="opt.r3.effect">Skip the timestamped backup file</td>
+              </tr>
+              <tr>
+                <td><code>-SettingsPath &lt;path&gt;</code></td>
+                <td data-i18n="opt.r4.effect">Edit a specific <code>settings.json</code> (Store, Preview and unpackaged locations are auto-detected)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="codebox mt">
+          <pre><code id="cmd-options">powershell -ExecutionPolicy Bypass -File .\install.ps1 -WithFont -Launch</code></pre>
+          <button class="copy-btn" type="button" data-copy="cmd-options" aria-label="Copy command">Copy</button>
+        </div>
+
+        <div class="uninstall-card">
+          <div>
+            <h3 data-i18n="opt.uninstall.t">Uninstall</h3>
+            <p data-i18n="opt.uninstall.d">Restores the newest backup; if none exists, removes the keys the preset added.</p>
+          </div>
+          <div class="codebox">
+            <pre><code id="cmd-uninstall">powershell -ExecutionPolicy Bypass -File .\uninstall.ps1</code></pre>
+            <button class="copy-btn" type="button" data-copy="cmd-uninstall" aria-label="Copy command">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container narrow">
+        <div class="section-head">
+          <h2 data-i18n="faq.title">Troubleshooting</h2>
+          <p class="lead" data-i18n="faq.lead">If you don't see the blur, it is usually one of these.</p>
+        </div>
+
+        <div class="faq">
+          <details open>
+            <summary data-i18n="faq.q1">No blur — the background looks solid</summary>
+            <div class="faq-body" data-i18n="faq.a1">
+              <ul>
+                <li>Windows <strong>Transparency effects</strong> is off.</li>
+                <li><strong>Battery Saver / Energy Saver</strong> is on, or the battery is low — Windows disables acrylic then.</li>
+                <li>You are in a Remote Desktop session (acrylic is off over RDP).</li>
+                <li><code>opacity</code> is <code>100</code> or <code>useAcrylic</code> is <code>false</code> in your settings.</li>
+                <li>Fully close all Windows Terminal windows and open it again.</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary data-i18n="faq.q2">"settings.json was not found"</summary>
+            <div class="faq-body" data-i18n="faq.a2">
+              <p>Start Windows Terminal once so it creates the file, close it, then run the installer again.</p>
+            </div>
+          </details>
+          <details>
+            <summary data-i18n="faq.q3">"Could not parse ... as JSON"</summary>
+            <div class="faq-body" data-i18n="faq.a3">
+              <p>Your <code>settings.json</code> has a syntax error or comments / trailing commas from manual edits. Fix it or reset it from Terminal's settings UI, then re-run the installer.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Windows Terminal Glass Preset</strong> · <span data-i18n="footer.tagline">A settings preset for Windows Terminal · MIT License · Not affiliated with Microsoft</span></p>
+      <p class="muted small">
+        <a href="LICENSE">MIT License</a> ·
+        <a href="https://github.com/yousefygn/windows-terminal-glass-preset" rel="noopener">GitHub</a> ·
+        <a href="https://github.com/yousefygn/windows-terminal-glass-preset#readme" rel="noopener">README</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+name: Bug report
+description: Something in the installer, uninstaller or preset did not work as expected.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a problem. Please fill in as much as you can.
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      description: Output of `winver` (e.g. Windows 11 24H2, build 26100).
+      placeholder: Windows 11 24H2 (26100)
+    validations:
+      required: true
+  - type: input
+    id: terminal
+    attributes:
+      label: Windows Terminal version
+      placeholder: 1.22.12111.0
+    validations:
+      required: true
+  - type: dropdown
+    id: install-type
+    attributes:
+      label: Windows Terminal install type
+      options:
+        - Microsoft Store
+        - Preview
+        - Unpackaged (winget / GitHub release)
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include the exact output of `install.ps1` / `uninstall.ps1`.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: Transparency effects are on and Battery Saver / Energy Saver is off.
+        - label: I removed any personal information from my settings.json snippet.
