@@ -96,6 +96,10 @@ catch {
 }
 if (-not $settings) { $settings = New-Object psobject }
 
+if ($settings.PSObject.Properties['profiles'] -and $settings.profiles -is [System.Collections.IList]) {
+    throw "Legacy array-style 'profiles' format detected in '$SettingsPath'. Open Windows Terminal once so it converts the file to the current format, then run this script again. Nothing was changed."
+}
+
 $profiles = Get-OrAdd-Object -Object $settings -Name 'profiles'
 $defaults = Get-OrAdd-Object -Object $profiles -Name 'defaults'
 

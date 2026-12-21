@@ -4,6 +4,16 @@ All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- `install.ps1` now detects the legacy array-style `profiles` format and stops with a clear message instead of writing a no-op per-profile `defaults` key.
+
+### Changed
+
+- `README.md`: documented install steps without Git (ZIP download), disk footprint (~300 KB, nothing downloaded during setup), no-admin/no-reboot behavior, hardware/OS compatibility, High contrast/Battery Saver blur caveats, the uninstall-restores-backup caveat and the legacy `profiles` array limitation.
+
 ## [1.0.0] - 2026-12-21
 
 ### Added
